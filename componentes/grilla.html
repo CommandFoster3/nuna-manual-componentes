@@ -135,8 +135,6 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:22px max(5vw,
    <button class="btn" id="copy">Copiar medidas</button>
   </div>
  </div>
- <h2 class="howh">Cómo se usa</h2>
- <div class="how" id="how"></div>
 </div></section>
 <footer><span class="k">Manual de marca<br>Nuna Humanista</span><span class="k" style="text-align:right">Diciembre<br>2026®</span></footer>
 <div class="toast" id="toast" hidden></div>
@@ -149,7 +147,7 @@ const IMG={smooth:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 const WB=[1377.5,114.08],IB=[402.04,391.82],XW=60.79,XI=152.4; /* celdas en unidades del archivo */
 const FMT=[["Presentación 16:9",1920,1080,"px"],["Banner web",1200,628,"px"],["Web",1440,900,"px"],["Post",1080,1080,"px"],["Historia 9:16",1080,1920,"px"],["Afiche A3",297,420,"mm"],["Hoja A4",210,297,"mm"]];
 const ROLES=[
- {n:"Titular",fam:"Besley Condensed Bold",f:1.14,lh:.98,cs:"Mayúsculas",use:"Una idea por pieza. Arranca al inicio de una columna.",css:'font:700 VAR/.98 "Besley Condensed";text-transform:uppercase',ex:"El arte nos mueve."},
+ {n:"Titular",fam:"Besley Condensed Bold",f:1,lh:.98,cs:"Mayúsculas",use:"Una idea por pieza. Arranca al inicio de una columna.",css:'font:700 VAR/.98 "Besley Condensed";text-transform:uppercase',ex:"El arte nos mueve."},
  {n:"Lista y subtítulo",fam:"Besley Condensed Bold",f:.92,lh:1.07,cs:"Mayúsculas",use:"Bajo el titular, con sangría de 0,66 X.",css:'font:700 VAR/1.07 "Besley Condensed";text-transform:uppercase',ex:"Margen de respeto"},
  {n:"Etiqueta",fam:"Cooper Hewitt Heavy",f:.38,lh:.93,cs:"Mayúsculas",use:"Nombre de sección, junto a la regla vertical.",css:'font:800 VAR/.93 "Cooper Hewitt";text-transform:uppercase',ex:"Revisión · Formación"},
  {n:"Texto",fam:"Cooper Hewitt Book",f:.26,lh:1.32,cs:"Normal",use:"Párrafos en caja normal, hasta 4 columnas de ancho, sin justificar.",css:'font:400 VAR/1.32 "Cooper Hewitt"',ex:"Somos una plataforma cultural, una fábrica de oportunidades."},
@@ -167,7 +165,9 @@ function seg(el,items,get,set){el.innerHTML=items.map(([v,t])=>`<button class="c
 /* módulos de vidrio: el texto nunca cruza de un módulo a otro; el módulo se ajusta */
 function fitStrips(host,pad,unit,z=1,snap){
  host.querySelectorAll(":scope>.st").forEach(e=>e.remove());
- const r=host.getBoundingClientRect(),W=r.width/z,iv=[];
+ const pr=document.createElement("div");pr.style.cssText="position:absolute;left:0;top:0;width:1000px;height:1px;visibility:hidden;pointer-events:none";host.appendChild(pr);
+ const P=pr.getBoundingClientRect(),k=P.width/1000||1;pr.remove();
+ const r={left:P.left},W=host.clientWidth||host.getBoundingClientRect().width/k,iv=[];z=k;
  const tw=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let n;
  while(n=tw.nextNode()){if(!n.textContent.trim()||n.parentElement.closest(".ov"))continue;const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects())iv.push([(q.left-r.left)/z-pad,(q.right-r.left)/z+pad]);}
  host.querySelectorAll("[data-mod]").forEach(e=>{const q=e.getBoundingClientRect();if(q.width)iv.push([(q.left-r.left)/z-pad,(q.right-r.left)/z+pad]);});
@@ -201,7 +201,7 @@ function drawPiece(){
  if(st.views.t){
   o+=hor?`<div class="t" data-mod style="left:${X*.62}px;top:${X*2.17}px;height:${H*.515}px;border-left:${Math.max(1.5,X*.02)}px solid #000;padding-left:${X*.38}px;font:800 ${.38*X}px/.93 'Cooper Hewitt';text-transform:uppercase">Programación</div>`
      :`<div class="t" style="left:${X}px;top:${X}px;padding-top:.25em;font:800 ${.38*X}px/.93 'Cooper Hewitt';text-transform:uppercase">Programación</div>`;
-  o+=`<div class="t pt" style="left:${tx}px;top:${ty}px;width:${tw}px;font-size:${1.14*X}px;line-height:.98">El arte<br>nos mueve.</div>`;
+  o+=`<div class="t pt" style="left:${tx}px;top:${ty}px;width:${tw}px;font-size:${X}px;line-height:.98">El arte<br>nos mueve.</div>`;
   o+=`<div class="t" style="left:${tx}px;top:${ty+2.4*X}px;width:${span(G,hor?4:5)}px;font:400 ${.26*X}px/1.32 'Cooper Hewitt'">Somos una plataforma cultural, pero nos gusta pensarnos como una fábrica de oportunidades para la comunidad de quienes creen en crear.</div>`;
   o+=`<div class="t" style="left:${X}px;bottom:${X}px;font:800 ${.2*X}px/.93 'Cooper Hewitt';text-transform:uppercase">Programación<br>2027</div>`;
   o+=`<div class="t" style="right:${X}px;bottom:${X}px;text-align:right;font:800 ${.2*X}px/.93 'Cooper Hewitt';text-transform:uppercase">Diciembre<br>2026®</div>`;
@@ -218,7 +218,7 @@ function drawPiece(){
  p.innerHTML=o+v+"</svg>";
  if(st.bg==="glass")fitStrips(p,X*.25,X*.8,z,G);
  const u=st.u,d=u==="mm"?1:0,f=v=>n2(v/k,d)+" "+u;
- $("stats").innerHTML=[["Margen X",f(X)],["Columnas",G.cols],["Medianil",f(G.g)],["Columna",f(G.cw)],["Área útil",n2((W-2*X)/k,d)+" × "+n2((H-2*X)/k,d)],["Titular",f(1.14*X)],["Etiqueta",f(.38*X)],["Texto",f(.26*X)]].map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join("");
+ $("stats").innerHTML=[["Margen X",f(X)],["Columnas",G.cols],["Medianil",f(G.g)],["Columna",f(G.cw)],["Área útil",n2((W-2*X)/k,d)+" × "+n2((H-2*X)/k,d)],["Titular",f(X)],["Etiqueta",f(.38*X)],["Texto",f(.26*X)]].map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join("");
  save();
 }
 $("copy").addEventListener("click",()=>{const k=st.u==="mm"?4:1,W0=st.w*k,H0=st.h*k,G=grid(W0,H0),u=st.u,d=u==="mm"?1:0,f=v=>n2(v/k,d)+" "+u;
@@ -235,15 +235,15 @@ $("copy").addEventListener("click",()=>{const k=st.u==="mm"?4:1,W0=st.w*k,H0=st.
  const body=Array.from({length:4},(_,i)=>`<rect x="${c(4)}" y="${X*4.6+i*X*.42}" width="${i===3?sp(2):sp(4)}" height="${X*.2}" fill="#000" opacity=".55"/>`).join("");
  const foot=`<rect x="${X}" y="${H-X-X*.5}" width="${X*1.6}" height="${X*.18}" fill="#000"/><rect x="${X}" y="${H-X-X*.22}" width="${X*1.1}" height="${X*.18}" fill="#000"/><rect x="${W-X-X*1.6}" y="${H-X-X*.5}" width="${X*1.6}" height="${X*.18}" fill="#000"/><rect x="${W-X-X*.9}" y="${H-X-X*.22}" width="${X*.9}" height="${X*.18}" fill="#000"/>`;
  const lab=`<path d="M${X*.62} ${X*2.17}V${X*2.17+H*.515}" stroke="#000" stroke-width="5"/><rect x="${X}" y="${X*2.2}" width="${X*2.4}" height="${X*.32}" fill="#000"/>`;
- const glassMods=(()=>{const g=i=>c(i)-G.g/2;const e=[0,X*.6,X*1.4,g(2),g(3),g(4),g(10),g(10)+X*.7,g(10)+X*1.6,g(11),W];
+ const glassMods=(()=>{const g=i=>c(i)-G.g/2;const e=[0,g(2),g(3),g(4),g(10),g(10)+X*.7,g(10)+X*1.6,g(11),W];
   return e.slice(0,-1).map((a,i)=>`<rect x="${a}" y="0" width="${e[i+1]-a}" height="${H}" fill="${i%2?"#d9ccff":"#efe6ff"}" stroke="#fff" stroke-width="6"/>`).join("")+`<rect x="${g(4)}" y="0" width="${g(10)-g(4)}" height="${H}" fill="#fff6c0" stroke="#fff" stroke-width="6"/>`;})();
  const H3=[["Calcula X","Divide el lado más largo de la pieza entre 24. Esa medida es el margen en los cuatro lados y la unidad de todo lo demás.",marg],
   ["Traza las columnas","Doce columnas si la pieza es horizontal; seis si es cuadrada o vertical. El medianil entre columnas mide X.",cols()],
-  ["Ubica el titular","El titular arranca al inicio de una columna: la 5 en horizontal, la 1 en vertical. Su tamaño es 1,14 X.",cols(.1)+head],
+  ["Ubica el titular","El titular arranca al inicio de una columna: la 5 en horizontal, la 1 en vertical. Su tamaño es 1 X, la medida base.",cols(.1)+head],
   ["Llena columnas completas","Los bloques empiezan y terminan con una columna: nunca a mitad de una columna ni dentro de un medianil. El texto corrido ocupa hasta 4 columnas.",cols(.1)+head+body],
   ["Apoya etiquetas y datos","La etiqueta va arriba con su regla vertical. Pie, fechas y créditos se apoyan en el margen inferior, a la izquierda y a la derecha.",marg+lab+foot],
   ["Ajusta el vidrio","Cada bloque queda dentro de un solo módulo de vidrio, con su regla. En la grilla, los bordes de los módulos caen en los medianiles.",glassMods+head+body+lab]];
- $("how").innerHTML=H3.map(([t,p,d])=>`<article>${fr(d)}<h3>${t}</h3><p>${p}</p></article>`).join("");}
+ if($("how"))$("how").innerHTML=H3.map(([t,p,d])=>`<article>${fr(d)}<h3>${t}</h3><p>${p}</p></article>`).join("");}
 
 const heroS=()=>{const h=$("hero");fitStrips(h,Math.max(12,h.clientWidth/48),Math.max(40,h.clientWidth/26));};
 syncInputs();const ro=new ResizeObserver(()=>{drawPiece();heroS();});ro.observe($("stage"));ro.observe($("hero"));

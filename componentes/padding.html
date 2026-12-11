@@ -38,7 +38,7 @@ th{font-weight:800;text-transform:uppercase;font-size:.75em}
 {
 const $=id=>document.getElementById(id);
 /* nivel, fuente, peso, altura de mayúscula (em), tamaño en X, factor de espacio después, ejemplo, mayúsculas */
-const S=[["Titular","Besley Condensed",700,.75,1.14,.75,"El arte nos mueve",true],["Subtítulo","Cooper Hewitt",800,.78,.57,1,"Margen de respeto",true],["Texto","Cooper Hewitt",400,.78,.26,1,"Somos una plataforma cultural, una fábrica de oportunidades.",false]];
+const S=[["Titular","Besley Condensed",700,.75,1,.75,"El arte nos mueve",true],["Subtítulo","Cooper Hewitt",800,.78,.5,1,"Margen de respeto",true],["Texto","Cooper Hewitt",400,.78,.26,1,"Somos una plataforma cultural, una fábrica de oportunidades.",false]];
 const FMT=[["Presentación",1920,1080,"px"],["Post",1080,1080,"px"],["Historia",1080,1920,"px"],["Afiche A3",297,420,"mm"],["Hoja A4",210,297,"mm"]];
 let fi=0;try{fi=+(localStorage.getItem("nuna-padding-fmt")||0);if(!FMT[fi])fi=0;}catch(e){}
 const n2=v=>(Math.round(v*10)/10).toLocaleString("es",{maximumFractionDigits:1});

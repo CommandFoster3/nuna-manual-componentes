@@ -142,7 +142,7 @@ const IMG={smooth:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBA
 const WB=[1377.5,114.08],IB=[402.04,391.82],XW=60.79,XI=152.4; /* celdas en unidades del archivo */
 const FMT=[["Presentación 16:9",1920,1080,"px"],["Banner web",1200,628,"px"],["Web",1440,900,"px"],["Post",1080,1080,"px"],["Historia 9:16",1080,1920,"px"],["Afiche A3",297,420,"mm"],["Hoja A4",210,297,"mm"]];
 const ROLES=[
- {n:"Titular",fam:"Besley Condensed Bold",f:1.14,lh:.98,cs:"Mayúsculas",use:"Una idea por pieza. Arranca al inicio de una columna.",css:'font:700 VAR/.98 "Besley Condensed";text-transform:uppercase',ex:"El arte nos mueve."},
+ {n:"Titular",fam:"Besley Condensed Bold",f:1,lh:.98,cs:"Mayúsculas",use:"Una idea por pieza. Arranca al inicio de una columna.",css:'font:700 VAR/.98 "Besley Condensed";text-transform:uppercase',ex:"El arte nos mueve."},
  {n:"Lista y subtítulo",fam:"Besley Condensed Bold",f:.92,lh:1.07,cs:"Mayúsculas",use:"Bajo el titular, con sangría de 0,66 X.",css:'font:700 VAR/1.07 "Besley Condensed";text-transform:uppercase',ex:"Margen de respeto"},
  {n:"Etiqueta",fam:"Cooper Hewitt Heavy",f:.38,lh:.93,cs:"Mayúsculas",use:"Nombre de sección, junto a la regla vertical.",css:'font:800 VAR/.93 "Cooper Hewitt";text-transform:uppercase',ex:"Revisión · Formación"},
  {n:"Texto",fam:"Cooper Hewitt Book",f:.26,lh:1.32,cs:"Normal",use:"Párrafos en caja normal, hasta 4 columnas de ancho, sin justificar.",css:'font:400 VAR/1.32 "Cooper Hewitt"',ex:"Somos una plataforma cultural, una fábrica de oportunidades."},
@@ -160,7 +160,9 @@ function seg(el,items,get,set){el.innerHTML=items.map(([v,t])=>`<button class="c
 /* módulos de vidrio: el texto nunca cruza de un módulo a otro; el módulo se ajusta */
 function fitStrips(host,pad,unit,z=1,snap){
  host.querySelectorAll(":scope>.st").forEach(e=>e.remove());
- const r=host.getBoundingClientRect(),W=r.width/z,iv=[];
+ const pr=document.createElement("div");pr.style.cssText="position:absolute;left:0;top:0;width:1000px;height:1px;visibility:hidden;pointer-events:none";host.appendChild(pr);
+ const P=pr.getBoundingClientRect(),k=P.width/1000||1;pr.remove();
+ const r={left:P.left},W=host.clientWidth||host.getBoundingClientRect().width/k,iv=[];z=k;
  const tw=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let n;
  while(n=tw.nextNode()){if(!n.textContent.trim()||n.parentElement.closest(".ov"))continue;const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects())iv.push([(q.left-r.left)/z-pad,(q.right-r.left)/z+pad]);}
  host.querySelectorAll("[data-mod]").forEach(e=>{const q=e.getBoundingClientRect();if(q.width)iv.push([(q.left-r.left)/z-pad,(q.right-r.left)/z+pad]);});

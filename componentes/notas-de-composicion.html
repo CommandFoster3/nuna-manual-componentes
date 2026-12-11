@@ -45,18 +45,18 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <section data-p="j" class="grid">
  <div class="notes"><h1>Notas de composición</h1><p class="sub">Jerarquía</p>
   <p>En Nuna los titulares van siempre en Besley Condensed Bold y todo lo demás en Cooper Hewitt. Son cinco niveles y todos se miden en X, el lado largo del formato dividido en 24.</p>
-  <h2>Titular</h2><p>Una idea por pieza. Besley Condensed Bold en mayúsculas, a 1,14 X. Arranca al inicio de una columna.</p>
-  <h2>Subtítulo</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,57 X: la mitad del titular. Va bajo el titular y lo complementa.</p>
-  <h2>Etiqueta</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,38 X. Nombra la sección, junto a la regla vertical.</p>
-  <h2>Texto</h2><p>Cooper Hewitt Book en caja normal, a 0,26 X. Hasta 4 columnas de ancho, sin justificar.</p>
-  <h2>Pie y datos</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,2 X. Fechas, horarios y créditos, apoyados en el margen inferior.</p></div>
+  <h2>Titular</h2><p>Una idea por pieza. Besley Condensed Bold en mayúsculas, a 1&nbsp;X: la medida base de la grilla. Arranca al inicio de una columna.</p>
+  <h2>Subtítulo</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,5&nbsp;X: la mitad del titular. Va bajo el titular y lo complementa.</p>
+  <h2>Etiqueta</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,38&nbsp;X. Nombra la sección, junto a la regla vertical.</p>
+  <h2>Texto</h2><p>Cooper Hewitt Book en caja normal, a 0,26&nbsp;X. Hasta 4 columnas de ancho, sin justificar.</p>
+  <h2>Pie y datos</h2><p>Cooper Hewitt Heavy en mayúsculas, a 0,2&nbsp;X. Fechas, horarios y créditos, apoyados en el margen inferior.</p></div>
  <div id="jspec"></div>
 </section>
 
 <section data-p="e" class="grid" hidden>
  <div class="notes"><h1>Notas de composición</h1><p class="sub">Escala</p>
-  <h2>Todo sale de X</h2><p>X es el lado largo del formato dividido en 24. Los cinco tamaños son fracciones de X, así una historia, un afiche y una presentación conservan la misma proporción.</p>
-  <h2>Contraste</h2><p>El subtítulo mide la mitad del titular, y el titular más de 4 veces el texto corrido. Ese salto de tamaño es lo que hace visible la jerarquía: no uses tamaños intermedios.</p>
+  <h2>Todo sale de X</h2><p>X es el lado largo del formato dividido en 24. El titular mide exactamente X y los demás tamaños son fracciones de X, así una historia, un afiche y una presentación conservan la misma proporción.</p>
+  <h2>Contraste</h2><p>El subtítulo mide la mitad del titular, y el titular casi 4 veces el texto corrido. Ese salto de tamaño es lo que hace visible la jerarquía: no uses tamaños intermedios.</p>
   <h2>Tamaños mínimos</h2><p>El texto no baja de 8 pt en impresos ni de 14 px en pantalla. Si en un formato pequeño X da menos, sube el texto hasta ese mínimo y deja los demás niveles como están.</p></div>
  <div class="scale"><div id="aa"></div><div class="fmt" id="fmt" role="group" aria-label="Formato"></div><table id="tbl"></table></div>
 </section>
@@ -64,7 +64,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 <section data-p="t" class="grid" hidden>
  <div class="notes"><h1>Notas de composición</h1><p class="sub">Tracking</p>
   <h2>Titulares, subtítulos y texto</h2><p>El tracking es el espaciado uniforme entre las letras. En estos niveles se mantiene en 0: Besley Condensed y Cooper Hewitt ya vienen con el espaciado adecuado.</p>
-  <h2>Titular de portada</h2><p>Cuando el titular supera 2 X, en portadas y separadores, puede cerrarse hasta -10 para que no se vea suelto. Revisa que las letras no se toquen.</p>
+  <h2>Titular de portada</h2><p>Cuando el titular supera 2&nbsp;X, en portadas y separadores, puede cerrarse hasta -10 para que no se vea suelto. Revisa que las letras no se toquen.</p>
   <h2>Etiquetas y pies pequeños</h2><p>Cooper Hewitt Heavy en mayúsculas puede abrirse hasta +20 cuando queda por debajo de 9 pt o 14 px, para que respire y se lea bien.</p></div>
  <div id="tspec"></div>
 </section>
@@ -74,7 +74,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 const $=id=>document.getElementById(id);
 const TH={j:["#EDE9E7","#000"],e:["#F7ECE4","#000"],t:["#000","#EDE9E7"]};
 const FAM={bc:["Besley Condensed",700,.75],chh:["Cooper Hewitt",800,.78],chb:["Cooper Hewitt",400,.78]};
-const L=[["Titular","bc",1.14,"El arte nos mueve",true],["Subtítulo","chh",.57,"Margen de respeto",true],["Etiqueta","chh",.38,"Revisión · Formación",true],["Texto","chb",.26,"Somos una plataforma cultural.",false],["Pie y datos","chh",.2,"Diciembre 2026 · Ambato",true]];
+const L=[["Titular","bc",1,"El arte nos mueve",true],["Subtítulo","chh",.5,"Margen de respeto",true],["Etiqueta","chh",.38,"Revisión · Formación",true],["Texto","chb",.26,"Somos una plataforma cultural.",false],["Pie y datos","chh",.2,"Diciembre 2026 · Ambato",true]];
 const FMT=[["Presentación",1920,1080,"px"],["Post",1080,1080,"px"],["Historia",1080,1920,"px"],["Web",1440,900,"px"],["Afiche A3",297,420,"mm"],["Hoja A4",210,297,"mm"]];
 let tab="j",fi=0;
 try{const s=JSON.parse(localStorage.getItem("nuna-composicion")||"{}");if(s.tab in TH)tab=s.tab;if(FMT[s.fi])fi=s.fi;}catch(e){}
@@ -85,10 +85,10 @@ const n2=v=>(Math.round(v*10)/10).toLocaleString("es",{maximumFractionDigits:1})
 function spec(txt,f,size,track,up,W){const [fam,w,cap]=FAM[f],pad=size*.28,h=cap*size+pad*2,base=pad+cap*size;
  return `<svg viewBox="0 0 ${W} ${h}" height="${h}" role="img" aria-label="${esc(txt)}"><line x1="0" x2="${W}" y1="${pad}" y2="${pad}" stroke="currentColor" stroke-opacity=".3"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="currentColor" stroke-opacity=".3"/><text x="0" y="${base}" fill="currentColor" style="font-family:'${fam}';font-weight:${w};font-size:${size}px;letter-spacing:${track/1000}em">${esc(up?txt.toUpperCase():txt)}</text></svg>`;}
 function jer(){const el=$("jspec"),W=el.clientWidth||600,T=Math.min(W*.16,150);
- el.innerHTML=L.map(([n,f,r,ex,up])=>`<div class="spec">${spec(ex,f,T*r/1.14,0,up,W)}<div class="cap"><b>${n}</b> <span>· ${FAM[f][0]} ${f==="bc"?"Bold":f==="chh"?"Heavy":"Book"} · ${r2(r)} X</span></div></div>`).join("");}
+ el.innerHTML=L.map(([n,f,r,ex,up])=>`<div class="spec">${spec(ex,f,T*r,0,up,W)}<div class="cap"><b>${n}</b> <span>· ${FAM[f][0]} ${f==="bc"?"Bold":f==="chh"?"Heavy":"Book"} · ${r2(r)} X</span></div></div>`).join("");}
 function esca(){const el=$("aa"),W=el.clientWidth||600,T=Math.min(W*.2,170),gap=W*.04;let x=0,parts=[],lb=[];
  const base=T*.9;
- L.forEach(([n,f,r])=>{const [fam,w]=FAM[f],s=T*r/1.14;parts.push(`<text x="${x}" y="${base}" fill="currentColor" style="font-family:'${fam}';font-weight:${w};font-size:${s}px">Aa</text>`);lb.push([x,n,r]);x+=s*1.18+gap;});
+ L.forEach(([n,f,r])=>{const [fam,w]=FAM[f],s=T*r;parts.push(`<text x="${x}" y="${base}" fill="currentColor" style="font-family:'${fam}';font-weight:${w};font-size:${s}px">Aa</text>`);lb.push([x,n,r]);x+=s*1.18+gap;});
  const sc=Math.min(1,W/(x-gap));
  el.innerHTML=`<svg viewBox="0 0 ${W} ${base+T*.1}" role="img" aria-label="Escala de tamaños"><g transform="scale(${sc})">${parts.join("")}</g><line x1="0" x2="${W}" y1="${base*sc}" y2="${base*sc}" stroke="currentColor" stroke-opacity=".35"/></svg>`+
   `<div class="lbls" style="grid-template-columns:repeat(5,1fr)">${L.map(([n,f,r])=>`<div><b>${r2(r)} X</b><span>${n}</span></div>`).join("")}</div>`;
