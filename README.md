@@ -6,7 +6,7 @@ Sitio: https://commandfoster3.github.io/nuna-manual-componentes/
 
 - **Grilla** — Margen X, columnas, medianil y cómo se usa en cada formato. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/grilla.html
 - **Cómo se usa la grilla** — Seis pasos con diagrama, del cálculo de X al vidrio. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/como-se-usa-la-grilla.html
-- **Tipografía** — Besley Condensed y Cooper Hewitt: jerarquía y escala en X. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/tipografia.html
+- **Tipografía** — Besley Condensed, Cooper Hewitt y ABC Areal: jerarquía y escala en X. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/tipografia.html
 - **Vidrio acanalado** — Las quince composiciones del Generador a pantalla completa. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-acanalado.html
 - **Vidrio y texto** — El texto nunca cruza de un módulo de vidrio a otro. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-y-texto.html
 - **Margen de respeto** — Área de protección del logotipo y del isotipo. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/margen-de-respeto.html
@@ -21,6 +21,8 @@ Sitio: https://commandfoster3.github.io/nuna-manual-componentes/
 - **Paleta secundaria** — Colores de área con subtonos, papel y blanco. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/paleta-secundaria.html
 - **Módulos de vidrio** — Las reglas del vidrio en pestañas, con ejemplos de la marca. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/modulos-de-vidrio.html
 - **Combinaciones de color** — Combinaciones apropiadas con negro y blanco, y las que se evitan. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/combinaciones-de-color.html
+- **Vidrio en uso** — Seis ejemplos por área con los recursos de vidrio, el ícono y el logo final. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-en-uso.html
+- **Íconos de área** — Sistema, construcción, ícono con nombre y usos. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/iconos-de-area.html
 
 ## Incrustar
 
@@ -42,6 +44,8 @@ Sitio: https://commandfoster3.github.io/nuna-manual-componentes/
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/combinaciones-de-color.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/como-se-usa-la-grilla.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-acanalado.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
+<iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-en-uso.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
+<iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/iconos-de-area.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 ```
 
 ## Archivos
