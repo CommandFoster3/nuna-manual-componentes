@@ -7,6 +7,7 @@ Sitio: https://commandfoster3.github.io/nuna-manual-componentes/
 - **Grilla** — Margen X, columnas, medianil y cómo se usa en cada formato. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/grilla.html
 - **Cómo se usa la grilla** — Seis pasos con diagrama, del cálculo de X al vidrio. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/como-se-usa-la-grilla.html
 - **Tipografía** — Besley Condensed y Cooper Hewitt: jerarquía y escala en X. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/tipografia.html
+- **Vidrio acanalado** — Las quince composiciones del Generador a pantalla completa. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-acanalado.html
 - **Vidrio y texto** — El texto nunca cruza de un módulo de vidrio a otro. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-y-texto.html
 - **Margen de respeto** — Área de protección del logotipo y del isotipo. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/margen-de-respeto.html
 - **Logo sobre color** — Logo negro sobre los 10 colores sólidos de la marca. → https://commandfoster3.github.io/nuna-manual-componentes/componentes/logo-sobre-color.html
@@ -40,6 +41,7 @@ Sitio: https://commandfoster3.github.io/nuna-manual-componentes/
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/modulos-de-vidrio.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/combinaciones-de-color.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 <iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/como-se-usa-la-grilla.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
+<iframe src="https://commandfoster3.github.io/nuna-manual-componentes/componentes/vidrio-acanalado.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
 ```
 
 ## Archivos
